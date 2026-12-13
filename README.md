@@ -1,2 +1,207 @@
-# ui-toolkit
-Accessible React component toolkit with a demo showcasing every component
+# UI Toolkit
+
+An accessible React component library with a live demo showcasing every component.
+
+- **Stack:** React 19 + TypeScript, built with Vite 8
+- **Tests:** Vitest + React Testing Library + vitest-axe (accessibility sweep per component)
+- **Accessibility:** WCAG-minded defaults — real roles, labels, keyboard support, `aria-*` state, and an axe check in the test suite for every component
+
+## Getting started
+
+```bash
+npm install
+npm run dev     # demo showcase at http://localhost:5173
+npm test        # vitest run (27 tests, incl. axe)
+npm run build   # typecheck (tsc) + production build
+```
+
+The demo app in `src/demo/App.tsx` renders every component live. Components live in
+`src/components/` and are all exported from `src/components/index.ts`:
+
+```tsx
+import { Button, Modal, Tabs } from './components';
+```
+
+## Components
+
+### Button
+
+Action button with `primary` / `secondary` variants and a loading state.
+
+```tsx
+<Button onClick={save}>Save</Button>
+<Button variant="secondary">Cancel</Button>
+<Button loading>Saving…</Button>
+```
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `variant` | `'primary' \| 'secondary'` | `'primary'` | Visual style |
+| `loading` | `boolean` | `false` | Disables the button and sets `aria-busy="true"` |
+
+Accepts all native `<button>` attributes.
+
+### Badge
+
+Compact status label.
+
+```tsx
+<Badge>default</Badge>
+<Badge variant="success">Active</Badge>
+```
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'default' \| 'success' \| 'warning' \| 'danger'` | `'default'` |
+
+### Alert
+
+Inline message with the right live-region role per severity: `error` and `warning`
+render `role="alert"`, `info` and `success` render `role="status"`.
+
+```tsx
+<Alert variant="error" title="Something broke">Could not reach the server.</Alert>
+```
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'info' \| 'success' \| 'warning' \| 'error'` | `'info'` |
+| `title` | `string` | – |
+
+### Input
+
+Labeled text field. With an `error`, the message is linked via `aria-describedby` and
+the input gets `aria-invalid="true"`.
+
+```tsx
+<Input label="Email" type="email" value={email} onChange={onChange} />
+<Input label="Email" error="Enter a valid email address." />
+```
+
+| Prop | Type | Notes |
+| --- | --- | --- |
+| `label` | `string` | Required, wired with `htmlFor` |
+| `error` | `string?` | Renders error text + `aria-invalid` |
+
+Accepts all native `<input>` attributes.
+
+### Checkbox
+
+Native checkbox with a programmatic label.
+
+```tsx
+<Checkbox label="Subscribe" checked={on} onChange={(e) => setOn(e.target.checked)} />
+```
+
+Accepts all native `<input type="checkbox">` attributes except `type`.
+
+### Switch
+
+Toggle button using `role="switch"` with live `aria-checked` state.
+
+```tsx
+<Switch label="Dark mode" onChange={(on) => theme.set(on)} />
+```
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `label` | `string` | Required |
+| `defaultChecked` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+
+### Tabs
+
+Tabbed panels following the ARIA tabs pattern: roving `tabindex`, `aria-selected`,
+`aria-controls`, and ArrowLeft/ArrowRight focus movement.
+
+```tsx
+<Tabs
+  tabs={[
+    { id: 'a', label: 'Alpha', content: <p>First</p> },
+    { id: 'b', label: 'Beta', content: <p>Second</p> },
+  ]}
+/>
+```
+
+### Accordion
+
+Expandable sections; several can be open at once. Headers are buttons with
+`aria-expanded`, panels are labelled regions.
+
+```tsx
+<Accordion
+  items={[{ id: 'ship', title: 'Shipping', content: <p>2-day delivery.</p> }]}
+/>
+```
+
+### Modal
+
+Dialog with `role="dialog"`, `aria-modal="true"`, a labelled title
+(`aria-labelledby`), Escape-to-close, and focus moved to the close button on open.
+
+```tsx
+<Modal open={open} title="Confirm" onClose={close}>
+  <p>Are you sure?</p>
+</Modal>
+```
+
+| Prop | Type | Notes |
+| --- | --- | --- |
+| `open` | `boolean` | Renders nothing when false |
+| `title` | `string` | Becomes the dialog's accessible name |
+| `onClose` | `() => void` | Fires from the close button and Escape |
+
+### Card
+
+Bordered surface with optional title and footer.
+
+```tsx
+<Card title="Pro plan" footer={<Badge>Active</Badge>}>
+  $29 per month.
+</Card>
+```
+
+### Spinner
+
+Indeterminate loading indicator exposed as `role="status"` with an accessible name.
+
+```tsx
+<Spinner label="Loading results" />
+```
+
+### ProgressBar
+
+Determinate progress bar with `role="progressbar"` and
+`aria-valuenow` / `aria-valuemin` / `aria-valuemax`.
+
+```tsx
+<ProgressBar value={40} label="Upload progress" />
+```
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `number` | Required, clamped to 0–max |
+| `max` | `number` | `100` |
+| `label` | `string` | `'Progress'` |
+
+## Accessibility
+
+- Every component ships with the correct ARIA role, name and state out of the box.
+- Keyboard support: buttons and switches are natively focusable, tabs support arrow
+  keys, the modal closes on Escape.
+- `src/components/accessibility.test.tsx` runs an axe scan over every component and
+  fails on any violation, so regressions are caught in CI.
+- The spinner animation is slowed under `prefers-reduced-motion`.
+
+## Testing
+
+```bash
+npm test
+```
+
+27 tests across 11 files: behavior per component plus a per-component axe sweep.
+Run with Vitest 5, jsdom, React Testing Library and vitest-axe.
+
+## License
+
+MIT
