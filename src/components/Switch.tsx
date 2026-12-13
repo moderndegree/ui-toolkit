@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { Switch as SdkSwitch, SwitchThumb } from '@ui-sdk/react/switch';
 
 export interface SwitchProps {
   label: string;
@@ -13,26 +13,17 @@ export function Switch({
   disabled = false,
   onChange,
 }: SwitchProps) {
-  const [checked, setChecked] = useState(defaultChecked);
-  const id = useId();
   return (
-    <button
-      type="button"
-      id={id}
-      role="switch"
-      aria-checked={checked}
-      disabled={disabled}
-      className="switch"
-      onClick={() => {
-        const next = !checked;
-        setChecked(next);
-        onChange?.(next);
-      }}
-    >
-      <span className="switch__track" aria-hidden="true">
-        <span className="switch__thumb" />
-      </span>
+    <label className="switch">
       <span className="switch__label">{label}</span>
-    </button>
+      <SdkSwitch
+        className="switch__control"
+        defaultChecked={defaultChecked}
+        disabled={disabled}
+        onCheckedChange={(next) => onChange?.(next === true)}
+      >
+        <SwitchThumb />
+      </SdkSwitch>
+    </label>
   );
 }
