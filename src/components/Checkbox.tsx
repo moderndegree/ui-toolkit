@@ -1,18 +1,36 @@
-import { useId } from 'react';
-import type { InputHTMLAttributes } from 'react';
+import {
+  Checkbox as SdkCheckbox,
+  CheckboxIndicator,
+} from '@ui-sdk/react/checkbox';
+import type { ChangeEvent, InputHTMLAttributes } from 'react';
 
 export interface CheckboxProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
   label: string;
 }
 
-export function Checkbox({ label, id, className = '', ...rest }: CheckboxProps) {
-  const autoId = useId();
-  const inputId = id ?? autoId;
+export function Checkbox({
+  label,
+  className = '',
+  onChange,
+  ...rest
+}: CheckboxProps) {
   return (
-    <div className={`field field--check${className ? ` ${className}` : ''}`}>
-      <input type="checkbox" id={inputId} className="input-checkbox" {...rest} />
-      <label htmlFor={inputId}>{label}</label>
-    </div>
+    <label
+      className={`field field--check${className ? ` ${className}` : ''}`}
+    >
+      <SdkCheckbox
+        className="input-checkbox"
+        onCheckedChange={(next) => {
+          onChange?.({
+            target: { checked: next === true },
+          } as unknown as ChangeEvent<HTMLInputElement>);
+        }}
+        {...(rest as Record<string, unknown>)}
+      >
+        <CheckboxIndicator aria-hidden="true">✓</CheckboxIndicator>
+      </SdkCheckbox>
+      <span>{label}</span>
+    </label>
   );
 }
