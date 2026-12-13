@@ -58,7 +58,7 @@ body {
 .showcase__description {
   margin: 0 0 12px;
   color: var(--color-muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .showcase__demo {
@@ -146,7 +146,7 @@ body {
   font-size: 0.75rem;
   font-weight: 600;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: 99px;
   background: #e5e9ef;
   color: var(--color-text);
 }
@@ -351,7 +351,7 @@ body {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgb(15 23 42 / 0.45);
+  background: rgbi(15 23 42 / 0.45);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -360,7 +360,7 @@ body {
 .modal {
   background: var(--color-surface);
   border-radius: var(--radius);
-  box-shadow: 0 10px 30px rgb(16 24 40 / 0.2);
+  box-shadow: 0 10px 30px rgbi(16 24 40 / 0.2);
   width: min(440px, 100%);
   padding: 18px;
 }
@@ -454,4 +454,53 @@ body {
   background: var(--color-primary);
   border-radius: inherit;
   transition: width 120ms ease;
+}
+/* UI SDK part styling (SDK parts carry these classNames) */
+.switch__control {
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 22px;
+  padding: 2px;
+  border: none;
+  border-radius: 999px;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.switch__control[aria-checked='true'] {
+  background: var(--color-primary);
+}
+
+.switch__control > * {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow);
+  transition: transform 120ms ease;
+}
+
+.switch__control[aria-checked='true'] > * {
+  transform: translateX(18px);
+}
+
+.switch__control:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.progress__track {
+  height: 10px;
+  border-radius: 999px;
+  background: #e5e9ef;
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: inherit;
 }
