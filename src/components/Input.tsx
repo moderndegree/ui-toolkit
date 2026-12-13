@@ -1,30 +1,42 @@
+import { Field, FieldLabel } from '@ui-sdk/react/field';
+import { Input as SdkInput } from '@ui-sdk/react/input';
 import { useId } from 'react';
-import type { InputHTMLAttributes } from 'react';
+import type { ChangeEvent, InputHTMLAttributes } from 'react';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   error?: string;
 }
 
-export function Input({ label, error, id, className = '', ...rest }: InputProps) {
-  const autoId = useId();
-  const inputId = id ?? autoId;
-  const errorId = `${inputId}-error`;
+export function Input({
+  label,
+  error,
+  id,
+  className = '',
+  onChange,
+  ...rest
+}: InputProps) {
+  const errorId = useId();
   return (
-    <div className={`field${className ? ` ${className}` : ''}`}>
-      <label htmlFor={inputId}>{label}</label>
-      <input
-        id={inputId}
+    <Field className={`field${className ? ` ${className}` : ''}`}>
+      <FieldLabel>{label}</FieldLabel>
+      <SdkInput
         className="input"
+        id={id}
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={error ? errorId : undefined}
-        {...rest}
+        onValueChange={(value) => {
+          onChange?.({
+            target: { value },
+          } as unknown as ChangeEvent<HTMLInputElement>);
+        }}
+        {...(rest as Record<string, unknown>)}
       />
       {error ? (
         <p id={errorId} className="field__error">
           {error}
         </p>
       ) : null}
-    </div>
+    </Field>
   );
 }
