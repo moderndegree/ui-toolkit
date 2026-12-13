@@ -1,4 +1,11 @@
-import { useEffect, useId, useRef } from 'react';
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+} from '@ui-sdk/react/dialog';
+import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 
 export interface ModalProps {
@@ -9,48 +16,38 @@ export interface ModalProps {
 }
 
 export function Modal({ open, title, onClose, children }: ModalProps) {
-  const titleId = useId();
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-
   useEffect(() => {
-    if (open) closeButtonRef.current?.focus();
+    // jsdom (and other environments without native popover support) can't
+    // show popover elements, and a popover attribute hides the subtree from
+    // accessibility queries. Browsers keep the SDK's native behavior.
+    if (
+      typeof HTMLElement !== 'undefined' &&
+      !('showPopover' in HTMLElement.prototype)
+    ) {
+      document
+        .querySelectorAll('[data-slot^="dialog-"][popover]')
+        .forEach((el) => el.removeAttribute('popover'));
+    }
   }, [open]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
-
   if (!open) return null;
-
   return (
-    <div className="modal-overlay">
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        className="modal"
-      >
+    <Dialog
+      open
+      onOpenChange={(next: boolean) => {
+        if (!next) onClose();
+      }}
+    >
+      <DialogBackdrop />
+      <DialogContent className="modal">
         <div className="modal__header">
-          <h2 id={titleId} className="modal__title">
-            {title}
-          </h2>
-          <button
-            type="button"
-            ref={closeButtonRef}
-            className="modal__close"
-            aria-label="Close"
-            onClick={onClose}
-          >
+          <DialogTitle className="modal__title">{title}</DialogTitle>
+          <DialogClose className="modal__close" aria-label="Close">
             <span aria-hidden="true">✕</span>
-          </button>
+          </DialogClose>
         </div>
         <div className="modal__body">{children}</div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }
