@@ -3,6 +3,7 @@
 An accessible React component library with a live demo showcasing every component.
 
 - **Stack:** React 19 + TypeScript, built with Vite 8
+- **Built on:** Vercel UI SDK (`@ui-sdk/react` + `@ui-sdk/core` 0.1.0-beta.25). Button, Input, Checkbox, Switch, Tabs, Accordion, Modal (Dialog) and ProgressBar are composed from SDK parts, which own the interaction, focus and ARIA behavior; Badge, Alert, Card and Spinner are handcrafted because the SDK ships no equivalents.
 - **Tests:** Vitest + React Testing Library + vitest-axe (accessibility sweep per component)
 - **Accessibility:** WCAG-minded defaults — real roles, labels, keyboard support, `aria-*` state, and an axe check in the test suite for every component
 
