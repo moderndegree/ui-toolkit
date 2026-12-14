@@ -1,9 +1,11 @@
 # UI Toolkit
 
+![CI](https://github.com/moderndegree/ui-toolkit/actions/workflows/ci.yml/badge.svg)
+
 An accessible React component library with a live demo showcasing every component.
 
 - **Stack:** React 19 + TypeScript, built with Vite 8
-- **Built on:** Vercel UI SDK (`@ui-sdk/react` + `@ui-sdk/core` 0.1.0-beta.25). Button, Input, Checkbox, Switch, Tabs, Accordion, Modal (Dialog) and ProgressBar are composed from SDK parts, which own the interaction, focus and ARIA behavior; Badge, Alert, Card and Spinner are handcrafted because the SDK ships no equivalents.
+- **Built on:** Vercel UI SDK (`@ui-sdk/react` + `@ui-sdk/core` 0.1.0-beta.25, pinned to the exact version). Button, Input, Checkbox, Switch, Tabs, Accordion, Modal (Dialog) and ProgressBar are composed from SDK parts, which own the interaction, focus and ARIA behavior; Badge, Alert, Card and Spinner are handcrafted because the SDK ships no equivalents.
 - **Tests:** Vitest + React Testing Library + vitest-axe (accessibility sweep per component)
 - **Accessibility:** WCAG-minded defaults — real roles, labels, keyboard support, `aria-*` state, and an axe check in the test suite for every component
 
@@ -12,7 +14,7 @@ An accessible React component library with a live demo showcasing every componen
 ```bash
 npm install
 npm run dev     # demo showcase at http://localhost:5173
-npm test        # vitest run (27 tests, incl. axe)
+npm test        # vitest run (30 tests, incl. axe)
 npm run build   # typecheck (tsc) + production build
 ```
 
@@ -22,6 +24,12 @@ The demo app in `src/demo/App.tsx` renders every component live. Components live
 ```tsx
 import { Button, Modal, Tabs } from './components';
 ```
+
+## Engineering
+
+- **CI** (`.github/workflows/ci.yml`) runs `npm ci`, the typecheck + production build, and the full test suite on every push and pull request, across Node 22, 24 and 26.
+- **Dependencies**: the `@ui-sdk` beta is pinned to an exact version so a fresh install can't drift onto a breaking beta; Dependabot (`.github/dependabot.yml`) opens weekly PRs for everything else.
+- **Test environment**: `src/setupTests.ts` emulates a browser without the Popover API for jsdom (see the comment there) so SDK dialogs render visibly in tests.
 
 ## Components
 
