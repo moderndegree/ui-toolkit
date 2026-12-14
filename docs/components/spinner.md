@@ -7,6 +7,8 @@ title: Spinner
 Indeterminate loading indicator exposed as `role="status"` with an
 accessible name. Handcrafted — the SDK ships no equivalent.
 
+<ComponentPreview slug="spinner" label="Spinner" />
+
 ## Usage
 
 ```tsx

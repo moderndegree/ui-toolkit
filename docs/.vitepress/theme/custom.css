@@ -119,9 +119,20 @@
 
 /* ---------- Chrome ---------- */
 
+/* Opaque paper nav — no glassmorphism. (A backdrop-filter here also
+   breaks position:fixed descendants like the mobile nav screen.) */
 .VPNav {
-  background: var(--vp-nav-bg-color);
-  backdrop-filter: blur(10px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+:root {
+  --vp-nav-screen-bg-color: var(--paper);
+}
+
+/* Mobile local nav (Menu / On this page bar): same paper + hairline. */
+.VPLocalNav {
+  background: var(--paper);
   border-bottom: 1px solid var(--line-soft);
 }
 
@@ -141,6 +152,39 @@
   color: var(--ink-2);
   font-family: var(--ut-display);
   font-size: 1.05rem;
+}
+
+/* ---------- NotFound (in-app 404) ---------- */
+
+.NotFound .code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.NotFound .title {
+  font-family: var(--ut-display);
+  letter-spacing: -0.015em;
+}
+
+.NotFound .quote {
+  font-family: var(--vp-font-family-base);
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  border-left: none;
+  padding: 0;
+}
+
+.NotFound .link {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+
+.NotFound .link:hover {
+  border-bottom-color: var(--accent);
 }
 
 /* ---------- Home page: full-bleed ---------- */

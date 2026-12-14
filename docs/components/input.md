@@ -10,6 +10,8 @@ a real `<input>` and forwards `onChange`, `value` and `defaultValue` to it —
 so events are genuine DOM events and controlled/uncontrolled semantics work
 as they do natively.
 
+<ComponentPreview slug="input" label="Input" />
+
 ## Usage
 
 ```tsx

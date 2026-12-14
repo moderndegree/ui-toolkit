@@ -8,6 +8,8 @@ Toggle button using `role="switch"` with live `aria-checked` state. Unlike
 Checkbox, Switch exposes its own callback signature — a plain boolean —
 instead of a DOM event.
 
+<ComponentPreview slug="switch" label="Switch" />
+
 ## Usage
 
 ```tsx

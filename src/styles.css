@@ -41,6 +41,70 @@ body {
   font-size: 1.9rem;
 }
 
+.showcase__topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.showcase__kicker {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.showcase__back {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  background: var(--color-surface);
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.showcase__back:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.showcase__header--compact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.showcase__header--compact h1 {
+  font-size: 1.4rem;
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.showcase__back--docs {
+  order: 2;
+}
+
+/* Embedded in a docs preview iframe: no page chrome, tight canvas. */
+.showcase--embedded {
+  max-width: none;
+  margin: 0;
+  padding: 16px;
+}
+
+.showcase--embedded .showcase__section {
+  margin-top: 0;
+}
+
 .showcase__header p {
   margin: 0 0 8px;
   color: var(--color-muted);

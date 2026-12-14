@@ -7,6 +7,8 @@ title: Badge
 Compact status label in four variants. Handcrafted — the SDK ships no
 equivalent.
 
+<ComponentPreview slug="badge" label="Badge" />
+
 ## Usage
 
 ```tsx

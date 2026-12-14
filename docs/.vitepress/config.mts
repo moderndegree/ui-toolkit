@@ -43,7 +43,15 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Components', link: '/components/button' },
-      { text: 'Demo', link: '/demo/' },
+      // Absolute URL on purpose: /demo/ is a static Vite app assembled
+      // after the VitePress build, not a docs route — a relative link
+      // gets intercepted by the SPA router and 404s in-app. target _self
+      // keeps the docs↔demo round trip in one tab (the demo links back).
+      {
+        text: 'Demo',
+        link: 'https://moderndegree.github.io/ui-toolkit/demo/',
+        target: '_self',
+      },
       { text: 'GitHub', link: 'https://github.com/moderndegree/ui-toolkit' },
     ],
     sidebar: [
@@ -70,5 +78,15 @@ export default defineConfig({
       text: 'Edit this page on GitHub',
     },
     outline: { level: [2, 3] },
+    // The in-app 404 (unknown routes) renders Theme.NotFound — this is
+    // its supported customization point. A 404.md file does NOT get
+    // rendered for unknown routes; VitePress falls back to this component.
+    notFound: {
+      code: '404',
+      title: 'Specimen missing.',
+      quote:
+        "This page doesn't exist, or it moved while we weren't looking.",
+      linkText: '← Take me home',
+    },
   },
 });

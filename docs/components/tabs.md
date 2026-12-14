@@ -7,6 +7,8 @@ title: Tabs
 Tabbed panels following the ARIA tabs pattern: roving `tabindex`,
 `aria-selected`, `aria-controls`, and ArrowLeft/ArrowRight focus movement.
 
+<ComponentPreview slug="tabs" label="Tabs" />
+
 ## Usage
 
 ```tsx

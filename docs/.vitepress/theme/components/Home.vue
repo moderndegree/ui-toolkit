@@ -6,6 +6,11 @@ import { computed } from 'vue';
 const { isDark } = useData();
 const switchOn = computed(() => isDark.value);
 
+// The demo is a static Vite app assembled after the VitePress build —
+// not a docs route — so links to it must be absolute to escape the SPA
+// router (a relative /demo/ link 404s in-app).
+const DEMO_URL = 'https://moderndegree.github.io/ui-toolkit/demo/';
+
 const components = [
   { n: '01', slug: 'button', name: 'Button', role: 'Actions, with loading state', src: 'SDK' },
   { n: '02', slug: 'input', name: 'Input', role: 'Labeled field, error wiring', src: 'SDK' },
@@ -61,12 +66,12 @@ const built = [
         </p>
         <div class="actions">
           <a class="cta" :href="withBase('/getting-started')">Get started</a>
-          <a class="cta cta--ghost" :href="withBase('/demo/')">Live demo</a>
+          <a class="cta cta--ghost" :href="DEMO_URL">Live demo</a>
         </div>
       </div>
 
-      <!-- Specimen: static mocks using the library\u2019s real style values.
-           Kept light in both color schemes — a printed swatch card. -->
+      <!-- Specimen: static mocks using the library\u2019s real style values,
+           themed via specimen-local tokens for light and dark. -->
       <div class="specimen" aria-hidden="true">
         <div class="spec-row">
           <span class="spec-label">button</span>
@@ -130,7 +135,7 @@ const built = [
       <span>
         <a href="https://github.com/moderndegree/ui-toolkit">GitHub</a>
         ·
-        <a :href="withBase('/demo/')">Demo</a>
+        <a :href="DEMO_URL">Demo</a>
       </span>
     </footer>
   </div>

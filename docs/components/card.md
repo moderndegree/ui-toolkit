@@ -7,6 +7,8 @@ title: Card
 Bordered surface with optional title and footer. Handcrafted — the SDK
 ships no equivalent.
 
+<ComponentPreview slug="card" label="Card" />
+
 ## Usage
 
 ```tsx
