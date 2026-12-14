@@ -5,7 +5,6 @@ import {
   DialogContent,
   DialogTitle,
 } from '@ui-sdk/react/dialog';
-import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 
 export interface ModalProps {
@@ -16,20 +15,6 @@ export interface ModalProps {
 }
 
 export function Modal({ open, title, onClose, children }: ModalProps) {
-  useEffect(() => {
-    // jsdom (and other environments without native popover support) can't
-    // show popover elements, and a popover attribute hides the subtree from
-    // accessibility queries. Browsers keep the SDK's native behavior.
-    if (
-      typeof HTMLElement !== 'undefined' &&
-      !('showPopover' in HTMLElement.prototype)
-    ) {
-      document
-        .querySelectorAll('[data-slot^="dialog-"][popover]')
-        .forEach((el) => el.removeAttribute('popover'));
-    }
-  }, [open]);
-
   if (!open) return null;
   return (
     <Dialog
