@@ -22,6 +22,10 @@ export default defineConfig({
     'An accessible React component library, composed on Vercel UI SDK and built with a local AI model.',
   lastUpdated: true,
   head: [
+    [
+      'link',
+      { rel: 'icon', type: 'image/svg+xml', href: '/ui-toolkit/favicon.svg' },
+    ],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     [
       'link',
