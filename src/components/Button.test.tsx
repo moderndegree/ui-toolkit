@@ -29,4 +29,17 @@ describe('Button', () => {
       'true',
     );
   });
+
+  it('E3b: WHEN clicked THEN onClick receives a real DOM event targeting the button', async () => {
+    const onClick = vi.fn();
+    render(<Button onClick={onClick}>Save</Button>);
+    const button = screen.getByRole('button', { name: 'Save' });
+    await userEvent.click(button);
+    const event = onClick.mock.calls.at(-1)?.[0] as {
+      target: EventTarget;
+      nativeEvent?: unknown;
+    };
+    expect(event.target).toBe(button);
+    expect(event.nativeEvent).toBeDefined();
+  });
 });

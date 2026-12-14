@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   Accordion,
@@ -46,18 +46,30 @@ export function App() {
     setEmailError(email.includes('@') ? undefined : 'Enter a valid email address.');
   };
 
+  // Demo upload simulation: track the timer so it can be stopped on
+  // completion and on unmount (no leaked intervals).
+  const uploadTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (uploadTimer.current !== null) clearInterval(uploadTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (progress >= 100 && uploadTimer.current !== null) {
+      clearInterval(uploadTimer.current);
+      uploadTimer.current = null;
+      setUploading(false);
+    }
+  }, [progress]);
+
   const startUpload = () => {
+    if (uploadTimer.current !== null) clearInterval(uploadTimer.current);
     setUploading(true);
     setProgress(0);
-    const timer = setInterval(() => {
-      setProgress((p) => {
-        if (p >= 100) {
-          clearInterval(timer);
-          setUploading(false);
-          return 100;
-        }
-        return p + 10;
-      });
+    uploadTimer.current = setInterval(() => {
+      setProgress((p) => Math.min(100, p + 10));
     }, 150);
   };
 
