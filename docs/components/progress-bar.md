@@ -8,6 +8,8 @@ Determinate progress bar with `role="progressbar"` and
 `aria-valuenow` / `aria-valuemin` / `aria-valuemax`. The value is clamped
 to the 0–max range.
 
+<ComponentPreview slug="progress-bar" label="ProgressBar" />
+
 ## Usage
 
 ```tsx

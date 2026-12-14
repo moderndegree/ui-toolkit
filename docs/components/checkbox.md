@@ -9,6 +9,8 @@ input that takes part in form submission; `checked`, `defaultChecked`,
 `name`, `value`, `disabled` and `required` all pass through, so controlled
 and uncontrolled usage both work.
 
+<ComponentPreview slug="checkbox" label="Checkbox" />
+
 ## Usage
 
 ```tsx

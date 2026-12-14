@@ -9,6 +9,8 @@ Dialog with `role="dialog"`, `aria-modal="true"`, a labelled title
 open. Built on the SDK's dialog part, which uses the native popover/top
 layer where available and falls back to z-index stacking where it isn't.
 
+<ComponentPreview slug="modal" label="Modal" />
+
 ## Usage
 
 ```tsx

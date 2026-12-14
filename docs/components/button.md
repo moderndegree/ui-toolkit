@@ -8,6 +8,8 @@ Action button with `primary` / `secondary` variants and a loading state.
 Composed from the SDK's `button` part, which owns press handling; `onClick`
 receives a real React `MouseEvent`.
 
+<ComponentPreview slug="button" label="Button" />
+
 ## Usage
 
 ```tsx

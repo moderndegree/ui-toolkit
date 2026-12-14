@@ -7,6 +7,8 @@ title: Accordion
 Expandable sections; several can be open at once. Headers are buttons with
 `aria-expanded`, panels are labelled regions.
 
+<ComponentPreview slug="accordion" label="Accordion" />
+
 ## Usage
 
 ```tsx
