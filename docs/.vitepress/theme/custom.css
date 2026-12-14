@@ -1,0 +1,167 @@
+/* ------------------------------------------------------------------
+   UI Toolkit docs — editorial specimen theme.
+   Warm paper, ink, one vermilion accent. Hairlines over shadows.
+   Display: Space Grotesk. Details: IBM Plex Mono. Body: system sans.
+   ------------------------------------------------------------------ */
+
+:root {
+  --paper: #f7f5f0;
+  --paper-raised: #fdfcf9;
+  --ink: #1b1a15;
+  --ink-2: #6c675b;
+  --line: rgba(27, 26, 21, 0.16);
+  --line-soft: rgba(27, 26, 21, 0.08);
+  --accent: #d94e1f;
+  --accent-strong: #b93f14;
+  --accent-soft: rgba(217, 78, 31, 0.08);
+
+  /* Map onto VitePress defaults */
+  --vp-c-bg: var(--paper);
+  --vp-c-bg-soft: var(--paper-raised);
+  --vp-c-bg-alt: var(--paper-raised);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--ink-2);
+  --vp-c-text-3: var(--ink-2);
+  --vp-c-brand-1: var(--accent);
+  --vp-c-brand-2: var(--accent-strong);
+  --vp-c-brand-3: var(--accent-strong);
+  --vp-c-brand-soft: var(--accent-soft);
+  --vp-c-border: var(--line);
+  --vp-c-divider: var(--line-soft);
+  --vp-c-gutter: var(--line-soft);
+
+  --vp-font-family-base:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --vp-font-family-mono:
+    'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  --ut-display: 'Space Grotesk', var(--vp-font-family-base);
+  --vp-nav-height: 60px;
+  --vp-nav-bg-color: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+
+.dark {
+  --paper: #141310;
+  --paper-raised: #1c1b16;
+  --ink: #ece9e0;
+  --ink-2: #a8a192;
+  --line: rgba(236, 233, 224, 0.18);
+  --line-soft: rgba(236, 233, 224, 0.09);
+  --accent: #ff7c50;
+  --accent-strong: #ff9a76;
+  --accent-soft: rgba(255, 124, 80, 0.14);
+}
+
+/* ---------- Typography ---------- */
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  font-family: var(--ut-display);
+  letter-spacing: -0.015em;
+}
+
+.vp-doc h1 {
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+
+.vp-doc h2 {
+  margin-top: 2.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Mono kicker for the first paragraph's label-like text is handled per page. */
+
+.vp-doc :not(pre) > code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.85em;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+/* Code blocks: hairline frame, no heavy shadows */
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.vp-doc div[class*='language-'] > div.lang-vue,
+.vp-doc div[class*='language-'] .vp-code-group div[class*='language-'] {
+  border-radius: 8px;
+}
+
+/* Tables: specimen-sheet headers */
+.vp-doc table th {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  background: var(--line-soft);
+}
+
+.vp-doc table td,
+.vp-doc table th {
+  border: 1px solid var(--line-soft);
+}
+
+.vp-doc table tr:nth-child(2n) td {
+  background: transparent;
+}
+
+/* ---------- Chrome ---------- */
+
+.VPNav {
+  background: var(--vp-nav-bg-color);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.VPSidebar {
+  background: transparent;
+  border-right: 1px solid var(--line-soft);
+}
+
+.VPDocFooter {
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Blockquote → pull-quote */
+.vp-doc blockquote {
+  border-left: 2px solid var(--accent);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--ut-display);
+  font-size: 1.05rem;
+}
+
+/* ---------- Home page: full-bleed ---------- */
+
+.VPDoc.page {
+  padding: 0;
+  max-width: 100%;
+}
+
+.VPDoc.page .container {
+  display: block;
+  padding: 0;
+  margin: 0;
+  max-width: 100%;
+}
+
+.VPDoc.page .content {
+  padding: 0;
+  max-width: 100%;
+}
+
+.VPDoc.page .VPDocFooter {
+  display: none;
+}
