@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Input } from '../components';
@@ -22,5 +23,32 @@ describe('Input', () => {
     rerender(<Input label="Name" />);
     expect(screen.queryByText('Name is required')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Name')).toHaveAttribute('aria-invalid', 'false');
+  });
+
+  it('E5b: GIVEN controlled value WHEN typed THEN onChange receives a native event and the field updates', async () => {
+    const onChange = vi.fn();
+    function Controlled() {
+      const [value, setValue] = useState('');
+      return (
+        <Input
+          label="Email"
+          value={value}
+          onChange={(e) => {
+            onChange(e);
+            setValue(e.target.value);
+          }}
+        />
+      );
+    }
+    render(<Controlled />);
+    const input = screen.getByLabelText('Email');
+    await userEvent.type(input, 'hi@x.dev');
+    expect(input).toHaveValue('hi@x.dev');
+    const event = onChange.mock.calls.at(-1)?.[0] as {
+      target: EventTarget;
+      nativeEvent?: unknown;
+    };
+    expect(event.target).toBe(input);
+    expect(event.nativeEvent).toBeDefined();
   });
 });
