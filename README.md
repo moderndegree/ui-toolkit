@@ -4,6 +4,8 @@
 
 An accessible React component library with a live demo showcasing every component.
 
+**Docs:** [moderndegree.github.io/ui-toolkit](https://moderndegree.github.io/ui-toolkit/) · **Live demo:** [/demo/](https://moderndegree.github.io/ui-toolkit/demo/)
+
 - **Stack:** React 19 + TypeScript, built with Vite 8
 - **Built on:** Vercel UI SDK (`@ui-sdk/react` + `@ui-sdk/core` 0.1.0-beta.25, pinned to the exact version). Button, Input, Checkbox, Switch, Tabs, Accordion, Modal (Dialog) and ProgressBar are composed from SDK parts, which own the interaction, focus and ARIA behavior; Badge, Alert, Card and Spinner are handcrafted because the SDK ships no equivalents.
 - **Tests:** Vitest + React Testing Library + vitest-axe (accessibility sweep per component)
@@ -208,7 +210,7 @@ Determinate progress bar with `role="progressbar"` and
 npm test
 ```
 
-27 tests across 11 files: behavior per component plus a per-component axe sweep.
+30 tests across 11 files: behavior per component plus a per-component axe sweep.
 Run with Vitest 5, jsdom, React Testing Library and vitest-axe.
 
 ## License
