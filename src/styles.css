@@ -94,7 +94,9 @@ body {
   order: 2;
 }
 
-/* Embedded in a docs preview iframe: no page chrome, tight canvas. */
+/* Embedded in a docs preview iframe: no page chrome, tight canvas, and
+   no repeated heading/description — the docs page already carries them
+   (the preview must be *just* the component). */
 .showcase--embedded {
   max-width: none;
   margin: 0;
@@ -103,6 +105,11 @@ body {
 
 .showcase--embedded .showcase__section {
   margin-top: 0;
+}
+
+.showcase--embedded .showcase__section > h2,
+.showcase--embedded .showcase__section > .showcase__description {
+  display: none;
 }
 
 .showcase__header p {
