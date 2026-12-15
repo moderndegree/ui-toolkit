@@ -4,9 +4,9 @@ title: Switch
 
 # Switch
 
-Toggle button using `role="switch"` with live `aria-checked` state. Unlike
-Checkbox, Switch exposes its own callback signature — a plain boolean —
-instead of a DOM event.
+Toggle button using `role="switch"` with live `aria-checked` state. Like
+Checkbox, it reports state through a plain boolean callback rather than a
+DOM event — that is the contract the SDK provides.
 
 <ComponentPreview slug="switch" label="Switch" />
 
@@ -21,6 +21,7 @@ instead of a DOM event.
 | Prop | Type | Default |
 | --- | --- | --- |
 | `label` | `string` | Required |
+| `checked` | `boolean` | – |
 | `defaultChecked` | `boolean` | `false` |
 | `disabled` | `boolean` | `false` |
 | `onChange` | `(checked: boolean) => void` | – |

@@ -30,6 +30,24 @@ describe('Button', () => {
     );
   });
 
+  it('E3c: GIVEN loading WHEN pressed THEN the press is refused, aria-disabled is set, and focus is kept', async () => {
+    const onClick = vi.fn();
+    render(
+      <Button loading onClick={onClick}>
+        Save
+      </Button>,
+    );
+    const button = screen.getByRole('button', { name: 'Save' });
+    // The SDK busy-button contract: aria-disabled (not native disabled),
+    // so the button stays in the tab order and keeps focus.
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(button).toBeEnabled();
+    button.focus();
+    expect(button).toHaveFocus();
+    await userEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it('E3b: WHEN clicked THEN onClick receives a real DOM event targeting the button', async () => {
     const onClick = vi.fn();
     render(<Button onClick={onClick}>Save</Button>);

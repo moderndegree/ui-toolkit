@@ -23,14 +23,15 @@ receives a real React `MouseEvent`.
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `variant` | `'primary' \| 'secondary'` | `'primary'` | Visual style |
-| `loading` | `boolean` | `false` | Disables the button and sets `aria-busy="true"` |
+| `loading` | `boolean` | `false` | Busy state: `aria-busy` + `aria-disabled`, presses refused, focus kept |
 
 Accepts all native `<button>` attributes.
 
 ## Accessibility
 
 - Native `<button>` semantics: focusable, Enter/Space activation.
-- `loading` sets `aria-busy` and disables the control, so a form can't
-  double-submit while an action is in flight.
+- `loading` sets `aria-busy` and `aria-disabled` and refuses presses, so a
+  form can't double-submit — but unlike native `disabled`, the button keeps
+  focus and stays in the tab order (the SDK's busy-button contract).
 
 > Source: [`src/components/Button.tsx`](https://github.com/moderndegree/ui-toolkit/blob/master/src/components/Button.tsx) — SDK-composed

@@ -2,21 +2,26 @@ import {
   Checkbox as SdkCheckbox,
   CheckboxIndicator,
 } from '@ui-sdk/react/checkbox';
-import type { ChangeEvent, ComponentProps, InputHTMLAttributes } from 'react';
+import type { ComponentProps, InputHTMLAttributes } from 'react';
 
 export interface CheckboxProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange'> {
   label: string;
+  /**
+   * Fires with the new checked state — the same contract as `Switch`.
+   * The SDK reports check state as `CheckedState` instead of raising a DOM
+   * event, and an earlier version synthesized a `ChangeEvent` object to
+   * mimic native inputs; that object had no `preventDefault`,
+   * `nativeEvent`, or `currentTarget`, so consumers were lied to. This
+   * component now tells the truth instead.
+   */
+  onChange?: (checked: boolean) => void;
 }
 
 /**
- * The SDK reports check state as `CheckedState` (boolean | "indeterminate")
- * instead of raising a DOM event, so this component bridges that to the
- * native ChangeEvent shape consumers expect. The bridge carries the
- * control's own `name`/`value` so `e.target` looks like the hidden form
- * input's. Everything else (`checked`, `defaultChecked`, `name`, `value`,
- * `disabled`, `required`, …) is passed through to the SDK, which controls
- * the hidden native input that participates in form submission.
+ * `checked`, `defaultChecked`, `name`, `value`, `disabled`, `required`, …
+ * pass through to the SDK, which controls the hidden native input that
+ * participates in form submission.
  */
 export function Checkbox({
   label,
@@ -31,16 +36,7 @@ export function Checkbox({
     >
       <SdkCheckbox
         className="input-checkbox"
-        onCheckedChange={(next) => {
-          onChange?.({
-            target: {
-              type: 'checkbox',
-              name: rest.name,
-              value: value ?? 'on',
-              checked: next === true,
-            },
-          } as unknown as ChangeEvent<HTMLInputElement>);
-        }}
+        onCheckedChange={(next) => onChange?.(next === true)}
         // The SDK's control part types its handlers for HTMLButtonElement
         // while our public API exposes native <input> attributes, so the
         // handler generics are mutually incompatible at the type level even

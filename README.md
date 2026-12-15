@@ -16,7 +16,7 @@ An accessible React component library with a live demo showcasing every componen
 ```bash
 npm install
 npm run dev     # demo showcase at http://localhost:5173
-npm test        # vitest run (30 tests, incl. axe)
+npm test        # vitest run (36 tests, incl. axe)
 npm run build   # typecheck (tsc) + production build
 ```
 
@@ -48,7 +48,7 @@ Action button with `primary` / `secondary` variants and a loading state.
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `variant` | `'primary' \| 'secondary'` | `'primary'` | Visual style |
-| `loading` | `boolean` | `false` | Disables the button and sets `aria-busy="true"` |
+| `loading` | `boolean` | `false` | Busy state: `aria-busy` + `aria-disabled`, presses refused, focus kept |
 
 Accepts all native `<button>` attributes.
 
@@ -98,13 +98,15 @@ Accepts all native `<input>` attributes.
 
 ### Checkbox
 
-Native checkbox with a programmatic label.
+Checkbox with a programmatic label; reports its state as a plain boolean
+(same contract as Switch — no synthesized event objects).
 
 ```tsx
-<Checkbox label="Subscribe" checked={on} onChange={(e) => setOn(e.target.checked)} />
+<Checkbox label="Subscribe" checked={on} onChange={setOn} />
 ```
 
-Accepts all native `<input type="checkbox">` attributes except `type`.
+Accepts all native `<input type="checkbox">` attributes except `type` and
+`onChange`.
 
 ### Switch
 
@@ -117,6 +119,7 @@ Toggle button using `role="switch"` with live `aria-checked` state.
 | Prop | Type | Default |
 | --- | --- | --- |
 | `label` | `string` | Required |
+| `checked` | `boolean` | – |
 | `defaultChecked` | `boolean` | `false` |
 | `disabled` | `boolean` | `false` |
 
@@ -136,7 +139,8 @@ Tabbed panels following the ARIA tabs pattern: roving `tabindex`, `aria-selected
 
 ### Accordion
 
-Expandable sections; several can be open at once. Headers are buttons with
+Expandable sections; several can be open at once (`multiple` defaults to
+`true`; pass `false` for one-at-a-time). Headers are buttons with
 `aria-expanded`, panels are labelled regions.
 
 ```tsx
@@ -202,7 +206,8 @@ Determinate progress bar with `role="progressbar"` and
   keys, the modal closes on Escape.
 - `src/components/accessibility.test.tsx` runs an axe scan over every component and
   fails on any violation, so regressions are caught in CI.
-- The spinner animation is slowed under `prefers-reduced-motion`.
+- Under `prefers-reduced-motion`, transitions are disabled and the spinner
+  swaps its rotation for a gentle opacity pulse — it still signals loading.
 
 ## Testing
 
@@ -210,7 +215,7 @@ Determinate progress bar with `role="progressbar"` and
 npm test
 ```
 
-30 tests across 11 files: behavior per component plus a per-component axe sweep.
+36 tests across 11 files: behavior per component plus a per-component axe sweep.
 Run with Vitest 5, jsdom, React Testing Library and vitest-axe.
 
 ## License

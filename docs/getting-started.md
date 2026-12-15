@@ -21,14 +21,18 @@ import { Button, Modal, Tabs } from './components';
 ```
 
 Each component accepts the native element attributes you'd expect (`<button>`,
-`<input>`, …) plus the props documented on its page. Events are real DOM
-events — `onChange` on `Input` receives a genuine `ChangeEvent` with a real
-`target`, not a fabricated one.
+`<input>`, …) plus the props documented on its page. `Input` renders a real
+`<input>` and forwards genuine DOM events — its `onChange` receives a real
+`ChangeEvent` with a real `target`. The SDK-composed controls (`Switch`,
+`Checkbox`, `Tabs`, `Accordion`, `Modal`) report state through callbacks —
+`onChange` delivers the checked boolean, a press an open/close flag —
+because that is what the SDK provides. No component synthesizes event
+objects.
 
 ## Develop
 
 ```bash
-npm test        # Vitest: 30 tests, incl. a per-component axe sweep
+npm test        # Vitest: 36 tests, incl. a per-component axe sweep
 npm run build   # typecheck (tsc --noEmit) + production build
 ```
 

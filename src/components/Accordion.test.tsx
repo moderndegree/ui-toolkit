@@ -23,4 +23,18 @@ describe('Accordion', () => {
     expect(header).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByText('Hidden facts')).not.toBeInTheDocument();
   });
+
+  it('E10b: GIVEN the default (multiple) WHEN two headers are clicked THEN both stay open', async () => {
+    render(<Accordion items={items} />);
+    const details = screen.getByRole('button', { name: 'Details' });
+    const more = screen.getByRole('button', { name: 'More' });
+
+    await userEvent.click(details);
+    await userEvent.click(more);
+
+    expect(details).toHaveAttribute('aria-expanded', 'true');
+    expect(more).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('Hidden facts')).toBeVisible();
+    expect(screen.getByText('More facts')).toBeVisible();
+  });
 });
