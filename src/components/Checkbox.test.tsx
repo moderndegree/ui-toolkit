@@ -4,35 +4,28 @@ import userEvent from '@testing-library/user-event';
 import { Checkbox } from '../components';
 
 describe('Checkbox', () => {
-  it('E6: WHEN toggled THEN onChange receives the new checked state', async () => {
+  it('E6: WHEN toggled THEN onChange receives the new checked boolean', async () => {
     const onChange = vi.fn();
     render(<Checkbox label="Subscribe" onChange={onChange} />);
     const box = screen.getByRole('checkbox', { name: 'Subscribe' });
     expect(box).not.toBeChecked();
     await userEvent.click(box);
-    expect(onChange).toHaveBeenCalled();
-    expect(onChange.mock.calls.at(-1)?.[0].target.checked).toBe(true);
+    expect(onChange.mock.calls.at(-1)?.[0]).toBe(true);
     expect(box).toBeChecked();
     await userEvent.click(box);
-    expect(onChange.mock.calls.at(-1)?.[0].target.checked).toBe(false);
+    expect(onChange.mock.calls.at(-1)?.[0]).toBe(false);
   });
 
-  it('E6b: the bridged event carries the control name/value and checked state', async () => {
+  it('E6b: GIVEN checked WHEN toggled THEN state is controlled and onChange reports the new value', async () => {
     const onChange = vi.fn();
     render(
-      <Checkbox
-        label="Subscribe"
-        name="newsletter"
-        value="yes"
-        onChange={onChange}
-      />,
+      <Checkbox label="Subscribe" checked name="newsletter" onChange={onChange} />,
     );
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Subscribe' }));
-    const { target } = onChange.mock.calls.at(-1)?.[0] as {
-      target: { name?: string; value?: string; checked: boolean };
-    };
-    expect(target.name).toBe('newsletter');
-    expect(target.value).toBe('yes');
-    expect(target.checked).toBe(true);
+    const box = screen.getByRole('checkbox', { name: 'Subscribe' });
+    expect(box).toBeChecked();
+    await userEvent.click(box);
+    expect(onChange).toHaveBeenCalledWith(false);
+    // Controlled: the prop still says checked, so the state holds.
+    expect(box).toBeChecked();
   });
 });

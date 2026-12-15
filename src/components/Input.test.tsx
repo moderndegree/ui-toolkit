@@ -25,6 +25,19 @@ describe('Input', () => {
     expect(screen.getByLabelText('Name')).toHaveAttribute('aria-invalid', 'false');
   });
 
+  it('E5c: GIVEN error WHEN rendered THEN aria-describedby points at the message, preserves caller descriptions, and the error is a live region', () => {
+    render(
+      <Input label="Name" error="Name is required" aria-describedby="hint-id" />,
+    );
+    const input = screen.getByLabelText('Name');
+    const error = screen.getByText('Name is required');
+    // Caller's description preserved, error id appended — neither wipes the
+    // other, and a later {...rest} spread can't wipe the error wiring.
+    expect(input).toHaveAttribute('aria-describedby', `hint-id ${error.id}`);
+    // The message is announced when it appears.
+    expect(error).toHaveAttribute('role', 'alert');
+  });
+
   it('E5b: GIVEN controlled value WHEN typed THEN onChange receives a native event and the field updates', async () => {
     const onChange = vi.fn();
     function Controlled() {

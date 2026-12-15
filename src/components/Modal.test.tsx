@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Modal } from '../components';
 
@@ -31,5 +31,32 @@ describe('Modal', () => {
     );
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('E12b: GIVEN open WHEN Escape is pressed with focus inside THEN onClose fires', async () => {
+    const onClose = vi.fn();
+    render(
+      <Modal open title="Confirm" onClose={onClose}>
+        <p>Are you sure?</p>
+      </Modal>,
+    );
+    // The SDK honors Escape only while focus is inside the dialog.
+    screen.getByRole('button', { name: 'Close' }).focus();
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('E12c: GIVEN open WHEN rendered THEN focus moves inside the dialog', async () => {
+    render(
+      <Modal open title="Confirm" onClose={() => {}}>
+        <p>Are you sure?</p>
+      </Modal>,
+    );
+    const dialog = screen.getByRole('dialog', { name: 'Confirm' });
+    // The SDK applies initial focus as part of presenting the popup, so it
+    // lands a tick after mount.
+    await waitFor(() =>
+      expect(dialog.contains(document.activeElement)).toBe(true),
+    );
   });
 });
