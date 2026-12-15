@@ -15,12 +15,18 @@ export interface AccordionItem {
 
 export interface AccordionProps {
   items: AccordionItem[];
+  /**
+   * Allow more than one section open at once. Defaults to `true`, which is
+   * what the docs and demo describe; the SDK's own default is single-open,
+   * so it must be passed explicitly.
+   */
+  multiple?: boolean;
 }
 
-export function Accordion({ items }: AccordionProps) {
+export function Accordion({ items, multiple = true }: AccordionProps) {
   return (
     <div className="accordion">
-      <SdkAccordion>
+      <SdkAccordion multiple={multiple}>
         {items.map((item) => (
           <SdkAccordionItem
             key={item.id}

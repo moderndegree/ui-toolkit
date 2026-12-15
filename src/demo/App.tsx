@@ -282,12 +282,12 @@ export function App() {
         {show('checkbox') && (
           <Section
             title="Checkbox"
-            description="Native checkbox with a programmatic label."
+            description="Checkbox with a programmatic label — reports state as a plain boolean."
           >
             <Checkbox
               label="Subscribe to the newsletter"
               checked={subscribed}
-              onChange={(e) => setSubscribed(e.target.checked)}
+              onChange={setSubscribed}
             />
           </Section>
         )}
