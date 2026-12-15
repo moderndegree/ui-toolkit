@@ -22,6 +22,7 @@ Expandable sections; several can be open at once. Headers are buttons with
 | Prop | Type | Notes |
 | --- | --- | --- |
 | `items` | `Array<{ id: string; title: string; content: ReactNode }>` | Required |
+| `multiple` | `boolean` | Defaults to `true` — several sections stay open. Pass `false` for one-at-a-time (the SDK's own default). |
 
 ## Accessibility
 

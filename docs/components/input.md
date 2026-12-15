@@ -32,6 +32,8 @@ Accepts all native `<input>` attributes.
 
 - The label is programmatically associated with the field.
 - Errors are announced via `aria-describedby` and marked with
-  `aria-invalid`; the message is removed from the DOM when cleared.
+  `aria-invalid`; the message is a live region (`role="alert"`), so it is
+  announced when it appears. A caller's own `aria-describedby` is
+  preserved — the error id is appended, never substituted.
 
 > Source: [`src/components/Input.tsx`](https://github.com/moderndegree/ui-toolkit/blob/master/src/components/Input.tsx) — SDK-composed
