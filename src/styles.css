@@ -181,7 +181,7 @@ body {
   color: #fff;
 }
 
-.btn--primary:hover:not(:disabled) {
+.btn--primary:hover:not(:disabled):not([aria-disabled='true']) {
   background: var(--color-primary-dark);
 }
 
@@ -191,11 +191,12 @@ body {
   border-color: var(--color-border);
 }
 
-.btn--secondary:hover:not(:disabled) {
+.btn--secondary:hover:not(:disabled):not([aria-disabled='true']) {
   background: var(--color-bg);
 }
 
-.btn:disabled {
+.btn:disabled,
+.btn[aria-disabled='true'] {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -334,34 +335,6 @@ body {
   color: var(--color-text);
 }
 
-.switch__track {
-  width: 40px;
-  height: 22px;
-  border-radius: 999px;
-  background: #cbd5e1;
-  display: inline-flex;
-  align-items: center;
-  padding: 2px;
-  transition: background 120ms ease;
-}
-
-.switch__thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: var(--shadow);
-  transition: transform 120ms ease;
-}
-
-.switch[aria-checked='true'] .switch__track {
-  background: var(--color-primary);
-}
-
-.switch[aria-checked='true'] .switch__thumb {
-  transform: translateX(18px);
-}
-
 /* Tabs */
 .tabs__list {
   display: flex;
@@ -380,7 +353,7 @@ body {
   color: var(--color-muted);
 }
 
-.tabs__tab.is-active {
+.tabs__tab[aria-selected='true'] {
   color: var(--color-primary);
   border-bottom-color: var(--color-primary);
 }
@@ -418,20 +391,11 @@ body {
   color: var(--color-muted);
 }
 
-/* Modal */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgbi(15 23 42 / 0.45);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
-
+/* Modal (the SDK's DialogBackdrop owns the overlay) */
 .modal {
   background: var(--color-surface);
   border-radius: var(--radius);
-  box-shadow: 0 10px 30px rgbi(16 24 40 / 0.2);
+  box-shadow: 0 10px 30px rgb(16 24 40 / 0.2);
   width: min(440px, 100%);
   padding: 18px;
 }
@@ -506,8 +470,26 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .btn,
+  .switch__control,
+  .switch__control > *,
+  .progress__fill {
+    transition: none;
+  }
+  /* A spinner must keep signalling "loading", but rotation is motion:
+     swap it for a gentle opacity pulse. */
   .spinner {
-    animation-duration: 2.4s;
+    animation: spinner-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes spinner-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
   }
 }
 
@@ -568,10 +550,4 @@ body {
   border-radius: 999px;
   background: #e5e9ef;
   overflow: hidden;
-}
-
-.progress__fill {
-  height: 100%;
-  background: var(--color-primary);
-  border-radius: inherit;
 }
